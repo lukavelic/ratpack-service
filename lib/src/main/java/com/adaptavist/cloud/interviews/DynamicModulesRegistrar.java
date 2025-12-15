@@ -9,6 +9,7 @@ import ratpack.core.http.HttpMethod;
 import ratpack.core.http.client.ReceivedResponse;
 import ratpack.exec.Promise;
 
+import java.net.SocketTimeoutException;
 import java.util.List;
 
 import static ratpack.core.http.Status.NO_CONTENT;
@@ -31,7 +32,8 @@ public class DynamicModulesRegistrar {
 
     public Promise<Boolean> registerModules(DynamicModules dynamicModules, Tenant tenant) {
         return proxyClient.proxyWithPayload(tenant, HttpMethod.POST, uriParts, dynamicModules, ExecutionUser.ADD_ON)
-                .map(response -> response.getStatusCode() == OK.getCode());
+                .map(response -> response.getStatusCode() == OK.getCode())
+                .mapError(throwable -> !(throwable instanceof SocketTimeoutException));
     }
 
     public Promise<Boolean> deregisterModule(String moduleKey, Tenant tenant) {
