@@ -62,7 +62,7 @@ class DynamicModulesRegistrarSpec extends Specification {
 
         when:
         def response = ExecHarness.yieldSingle {
-            service.registerModules(jiraEntityProperties, TENANT)
+            service.registerModules(dynamicModules, TENANT)
         }
 
         then:
